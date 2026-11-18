@@ -337,7 +337,10 @@ var D=[["01","11:05","21:30",10,[10,20,35,5,38,68]],["03","11:00","21:30",13,[65
 var n=0;D.forEach(function(d){var dt="2025-05-"+d[0];if(S.entries.some(function(e){return e.date===dt}))return;
 S.entries.push({id:"s"+d[0],date:dt,start:d[1],end:d[2],place:"su",orders:d[3],tips:d[4]});n++});
 save();ym="2025-05";view="m";render();alert("Додано змін: "+n+" (місце — Сушія)")}
+function isNative(){return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}
+function nat(p,m,o){var C=window.Capacitor;return C.nativePromise?C.nativePromise(p,m,o):C.Plugins[p][m](o)}
 function saveFile(){var t=JSON.stringify(S,null,1),n="holdo-backup-"+new Date().toISOString().slice(0,10)+".json";
+if(isNative()){nat("Filesystem","writeFile",{path:n,data:t,directory:"CACHE",encoding:"utf8"}).then(function(r){return nat("Share","share",{title:n,files:[r.uri],dialogTitle:"Зберегти резервну копію"})}).catch(function(e){if(/cancel/i.test(String(e&&e.message||e)))return;backup()});return}
 try{var b=new Blob([t],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);alert("Файл збережено у «Завантаження»: "+n)}catch(e){backup()}}
 function pickFile(){var i=document.createElement("input");i.type="file";i.accept=".json,application/json,text/plain";i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.entries||!d.rates)throw 0;if(!confirm("Замінити поточні дані копією з файлу (змін: "+d.entries.length+")?"))return;S=d;save();render();alert("Відновлено")}catch(e){alert("Невірний файл")}};r.readAsText(f)};i.click()}
 function backup(){var t=JSON.stringify(S);
@@ -346,7 +349,7 @@ function restore(){var t=prompt("Вставте текст резервної к
 try{var d=JSON.parse(t);if(!d.entries||!d.rates)throw 0;S=d;save();render();alert("Відновлено")}catch(e){alert("Невірний формат")}}
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
+if("serviceWorker" in navigator&&!isNative()){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
 </script>
 </body>
 </html>

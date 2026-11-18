@@ -1,0 +1,63 @@
+name: Android APK
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Версія
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"; else echo "VERSION_NAME=0.0.${{ github.run_number }}-dev" >> "$GITHUB_ENV"; fi
+
+      - name: Залежності та синхронізація веб-файлів
+        run: |
+          npm ci
+          npm run sync
+
+      - name: Зібрати APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: Підготувати файл
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk ../holdo-courier.apk
+          ls -l ../holdo-courier.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holdo-courier-apk
+          path: holdo-courier.apk
+
+      - name: Опублікувати реліз
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: holdo-courier.apk
+          generate_release_notes: true

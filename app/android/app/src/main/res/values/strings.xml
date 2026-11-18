@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HOLDO Кур’єр</string>
+    <string name="title_activity_main">HOLDO Кур’єр</string>
+    <string name="package_name">com.xxxviom.holdocourier</string>
+    <string name="custom_url_scheme">com.xxxviom.holdocourier</string>
+</resources>

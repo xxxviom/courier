@@ -1,0 +1,9 @@
+{
+  "appId": "com.xxxviom.holdocourier",
+  "appName": "HOLDO Кур’єр",
+  "webDir": "www",
+  "backgroundColor": "#fcf8fe",
+  "android": {
+    "allowMixedContent": false
+  }
+}
