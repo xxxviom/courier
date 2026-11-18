@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "HOLDO Кур’єр — Облік змін",
+  "short_name": "HOLDO Кур’єр",
+  "description": "Облік робочого часу та виплат кур’єра HOLDO",
+  "lang": "uk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fcf8fe",
+  "theme_color": "#66379b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

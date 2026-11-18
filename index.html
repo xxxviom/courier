@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#66379b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="HOLDO Кур’єр">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>HOLDO Кур’єр — Облік змін</title>
+<style>
+:root{color-scheme:light;--bg:#fcf8fe;--card:#fff;--tx:#1f1a2b;--mut:#7b7489;--line:#eadff5;--pri:#66379b;--pri2:#8d63c9;--ok:#16a34a;--su:#e8f0ff;--sut:#2456d6;--il:#fde8f1;--ilt:#c0225f;--sh:0 4px 16px rgba(80,45,125,.14);--sheet:#fff;--nav:54px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:env(safe-area-inset-top,0px);height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri);z-index:10}
+.app{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header,.sum,.h2r{flex-shrink:0}
+.list,.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--nav) + 100px + env(safe-area-inset-bottom,0px))}
+.scroll{padding-top:4px}
+header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:8px 18px 62px;border-radius:0 0 28px 28px}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:.5px}
+.brand small{font-weight:500;opacity:.85;display:block;font-size:12px;letter-spacing:0}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.mnav button{background:rgba(255,255,255,.22);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px}
+.mnav h1{font-size:20px;margin:0;text-transform:capitalize}
+.sum{margin:-52px 14px 0;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+.big span{font-size:16px;color:var(--mut);font-weight:600}
+.lbl{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 8px;text-align:center}
+.grid .stat:nth-child(1){background:#eee6fa}.grid .stat:nth-child(2){background:#d9eefc}.grid .stat:nth-child(3){background:#fdebd0}
+.stat{min-width:0}.stat b{display:block;font-size:17px;overflow-wrap:anywhere}
+.stat b.sm{font-size:15px}.stat b.xs{font-size:13px}
+.big{overflow-wrap:anywhere}.big.sm{font-size:28px}.big.xs{font-size:23px}
+.adv{display:flex;justify-content:space-between;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;align-items:center}
+.adv b{font-size:19px;white-space:nowrap}
+.places{display:flex;gap:8px;margin-top:10px}
+.pl{flex:1;border-radius:14px;padding:9px 12px;font-size:13px}
+.pl b{display:block;font-size:15px}
+.t-su{background:#80d733;color:#1b1d29}.t-il{background:#ffd400;color:#1b1d29}
+h2{font-size:15px;margin:22px 18px 8px;color:var(--mut);font-weight:600}
+.h2r{display:flex;justify-content:space-between;align-items:center;margin:10px 18px 2px}.h2r h2{margin:0}
+.selbtn{border:0;background:none;color:var(--pri);font:700 14px system-ui;padding:6px 0}
+.day{background:var(--card);margin:8px 14px;border-radius:18px;box-shadow:var(--sh);padding:14px;display:flex;gap:12px;align-items:center;width:calc(100% - 28px);border:0;color:var(--tx);text-align:left;font:inherit}
+.dt{min-width:48px;text-align:center;line-height:1.1}
+.dt b{font-size:22px;display:block}.dt span{font-size:12px;color:var(--mut);text-transform:uppercase}
+.mid{flex:1;min-width:0}
+.mid .r1{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:600}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.mid .r2{color:var(--mut);font-size:13px;margin-top:3px}
+.amt{text-align:right;font-weight:800;font-size:18px;flex-shrink:0;white-space:nowrap}.amt.sm{font-size:16px}.amt.xs{font-size:14px}
+.mid .r2{overflow-wrap:anywhere}
+.day{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.day.sel{outline:2px solid var(--pri);outline-offset:-2px}
+.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;flex-shrink:0}
+.day.sel .ck{background:var(--pri);border-color:var(--pri);color:#fff}
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 12px);width:calc(100% - 28px);max-width:532px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:10px;display:flex;gap:8px;z-index:6}
+.selbar button{flex:1;border:0;border-radius:12px;padding:13px 8px;font:700 14px system-ui;background:var(--bg);color:var(--tx)}
+.selbar button.sd{background:#e11d48;color:#fff}.selbar button:disabled{opacity:.45}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 14px);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:14px;font:600 14px/1.5 system-ui;text-align:center;z-index:30;display:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}.toast.show{display:block}.amt small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.fab{position:fixed;right:max(18px,calc(50% - 262px));bottom:calc(var(--nav) + 22px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:32px;box-shadow:0 8px 22px rgba(255,90,54,.45);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:4}
+nav{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.fab,.selbar{transition:bottom .28s cubic-bezier(.2,.8,.2,1)}
+body.scrolling nav{transform:translateY(105%)}
+body.scrolling .fab{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+body.scrolling .selbar{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:560px}
+nav button{flex:1;border:0;background:none;height:var(--nav);padding:6px 0 0;justify-content:flex-start;color:var(--mut);font:600 11px system-ui;display:flex;flex-direction:column;align-items:center;gap:0}
+nav button i{font-style:normal;font-size:20px;line-height:1.3}nav button.on{color:var(--pri)}
+.pbtn.on{animation:glow 2.8s ease-in-out infinite}
+.pbtn{border:1.5px solid rgba(239,68,68,.3);background:var(--bg);color:var(--tx);font:inherit;font-weight:700;padding:0 4px;margin:0;border-radius:4px;line-height:1.3}
+#scoot{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc((100vw - min(100vw,560px))/2 + 34px);z-index:3;pointer-events:none;line-height:0}
+.pbtn:active{opacity:.6}
+.bike{transform-box:view-box;transform-origin:79px 55px;animation:wheelie 4s ease-in-out infinite}
+.road{animation:road .35s linear infinite}
+.m{opacity:0;animation:mud .75s ease-out infinite}
+@keyframes road{to{stroke-dashoffset:-16}}
+@keyframes wheelie{0%,10%{transform:rotate(0)}26%{transform:rotate(25deg)}58%{transform:rotate(25deg)}74%,100%{transform:rotate(0)}}
+@keyframes mud{0%{transform:translate(0,0) scale(1);opacity:.95}45%{transform:translate(calc(var(--dx)*.6),var(--dy));opacity:.9}100%{transform:translate(var(--dx),4px) scale(.5);opacity:0}}
+.carb{animation:bob .45s ease-in-out infinite alternate}
+.wh{transform-box:view-box;animation:spin .4s linear infinite}
+.beam{animation:beam 1.6s ease-in-out infinite}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beam{0%,100%{opacity:.18}50%{opacity:.45}}
+@keyframes glow{0%,100%{border-color:rgba(239,68,68,.1)}50%{border-color:#ef4444}}
+
+.pback{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:25;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.pback.open{display:flex}
+.pop{background:var(--sheet);width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;border-radius:24px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.pop h3{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pop .x{border:0;background:var(--bg);color:var(--tx);width:30px;height:30px;border-radius:50%;font-size:15px;flex-shrink:0}
+.ptot{display:flex;gap:8px;margin-bottom:12px}.ptot div{flex:1;min-width:0;background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}
+.ptot b{display:block;font-size:17px;overflow-wrap:anywhere}.ptot span{font-size:12px;color:var(--mut)}
+.plist{overflow-y:auto;overscroll-behavior:contain;border-top:1px dashed var(--line)}
+.prow{display:flex;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.prow .pd{font-weight:700;width:46px;flex-shrink:0}.prow .po{margin-left:auto;color:var(--mut);white-space:nowrap}.prow .ps{font-weight:700;white-space:nowrap;min-width:84px;text-align:right}
+.pempty{padding:16px 0;text-align:center;color:var(--mut)}
+.back{position:fixed;inset:0;background:rgba(10,12,20,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.back.open{display:flex}
+.sheet{overscroll-behavior:contain;background:var(--sheet);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 14px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--bg);color:var(--tx);width:34px;height:34px;border-radius:50%;font-size:16px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+input{width:100%;font:inherit;font-weight:600;color:var(--tx);background:#eee6fa;border:2px solid #cdb8ea;border-radius:14px;padding:12px 14px;min-height:48px}
+input:focus{outline:0;border-color:var(--pri);background:#e6dbf7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:2px solid #cdb8ea;background:#eee6fa;color:var(--tx);border-radius:14px;padding:13px;font:700 15px system-ui}
+.seg button.on.su{background:#80d733;border-color:#80d733;color:#1b1d29}
+.seg button.on.il{background:#ffd400;border-color:#ffd400;color:#1b1d29}
+.step{display:flex;gap:8px}.step button{width:52px;border:0;border-radius:14px;background:var(--bg);color:var(--tx);font-size:24px}
+.step input{text-align:center;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{max-width:100%;overflow-wrap:anywhere;background:#eee6fa;border:1.5px solid #cdb8ea;border-radius:99px;padding:6px 6px 6px 12px;font-weight:600;display:flex;gap:6px;align-items:center}
+.chip button{border:0;background:var(--line);color:var(--tx);width:22px;height:22px;border-radius:50%;font-size:12px;padding:0}
+.add{display:flex;gap:8px}.add button{padding:0 18px;border:0;border-radius:14px;background:var(--tx);color:var(--bg);font-weight:700}
+.prev{margin-top:16px;background:var(--bg);border-radius:16px;padding:12px 14px}
+.prev b{white-space:nowrap}.prev div{gap:10px;display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
+.prev .tot{font-size:20px;font-weight:800;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;color:var(--ok)}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font:700 16px system-ui;margin-top:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.btn.sec{background:#eee6fa;border:2px solid #cdb8ea;color:var(--tx)}.btn.del{background:none;color:#e11d48}
+.card{background:var(--card);margin:12px 14px;border-radius:20px;box-shadow:var(--sh);padding:16px}
+.card h4{margin:0 0 4px;font-size:16px}
+.rate{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rate:last-child{border:0}.rate button{border:0;background:none;color:#e11d48;font-size:18px}
+.cur{background:var(--bg);border-radius:14px;padding:12px;margin:10px 0}
+.cur b{font-size:18px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav><div>
+<button id="n1" onclick="go('m')"><i>📅</i>Місяць</button>
+<button id="n3" aria-label="Інфо" onclick="info()"><i>ℹ️</i></button>
+<button id="n2" onclick="go('s')"><i>⚙️</i>Опції</button>
+</div></nav>
+<div id="scoot" aria-hidden="true"><svg viewBox="0 0 100 58" width="60" height="35" style="overflow:visible"><line class="road" x1="-20" y1="56.5" x2="130" y2="56.5" stroke="#2b2d3a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8"/><g fill="#7a4a24"><circle class="m" cx="87" cy="53" r="2.4" style="--dx:34px;--dy:-18px;animation-delay:0s"/><circle class="m" cx="87" cy="53" r="1.7" style="--dx:42px;--dy:-9px;animation-delay:0.12s"/><circle class="m" cx="87" cy="53" r="2.8" style="--dx:26px;--dy:-26px;animation-delay:0.25s"/><circle class="m" cx="87" cy="53" r="1.5" style="--dx:48px;--dy:-14px;animation-delay:0.38s"/><circle class="m" cx="87" cy="53" r="2.1" style="--dx:36px;--dy:-5px;animation-delay:0.5s"/><circle class="m" cx="87" cy="53" r="1.8" style="--dx:30px;--dy:-22px;animation-delay:0.62s"/><circle class="m" cx="87" cy="53" r="1.4" style="--dx:52px;--dy:-8px;animation-delay:0.3s"/></g><g class="bike"><path class="beam" d="M4 29L-16 22L-16 38L4 33Z" fill="#fff6b0"/><g class="carb"><path d="M5 44Q3 36 8 30Q10 25 16 24L26 20.5L44 4Q46 3 52 3L74 3.6Q82 4 87 11L91 17Q94 28 96 36L96.5 43Q96 47 93 48L9 48Q5 48 5 44Z" fill="#f7bd2a"/><path d="M8 29Q10 25 16 24L28 21L60 21L92 18L94 26L60 26L10 28Z" fill="#ffd44f" opacity=".7"/><rect x="31" y="42" width="39" height="6" fill="#f0921e"/><path d="M26.7 20.5L43.8 5.5L58 4.8L58 20.5Z" fill="#7d8f96" stroke="#5b4040" stroke-width="1.1" stroke-linejoin="round"/><path d="M60 4.8L69 4.8L81 17L61 20.5Z" fill="#7d8f96" stroke="#5b4040" stroke-width="1.1" stroke-linejoin="round"/><path d="M36 19L45 6.5L49 6.5L40 19Z" fill="#fff" opacity=".28"/><path d="M64 19L66 6.5L69 6.5L71 17Z" fill="#fff" opacity=".28"/><path d="M59 4.5V21" stroke="#3a2424" stroke-width="1.6"/><path d="M29.5 21Q28.5 34 31 44L59 44Q63 32 61.5 21" fill="none" stroke="#c27d0a" stroke-width=".9"/><ellipse cx="56" cy="24.7" rx="3.2" ry="2" fill="#f09c2a"/><rect x="31.5" y="16.5" width="4.6" height="4" rx="2" fill="#f9cf4a"/><ellipse cx="9" cy="29.5" rx="2" ry="3.6" fill="#1c8aa5"/><rect x="90" y="22" width="3.4" height="10" rx="1.5" fill="#d92a2a"/><path d="M7 43A14 14 0 0 1 35 43M65 43A14 14 0 0 1 93 43" fill="none" stroke="#fcd558" stroke-width="2.2"/></g><g class="wh" style="transform-origin:21px 43px"><circle cx="21" cy="43" r="12" fill="#1f1f24"/><circle cx="21" cy="43" r="8.3" fill="#c3c6d4"/><path d="M21 36.5v13M14 43h13" stroke="#9a9dab" stroke-width="1.6"/><circle cx="21" cy="43" r="5" fill="#5d5e66"/><circle cx="21" cy="43" r="10.2" fill="none" stroke="#3a3a40" stroke-width="1.2" stroke-dasharray="3 3"/></g><g class="wh" style="transform-origin:79px 43px"><circle cx="79" cy="43" r="12" fill="#1f1f24"/><circle cx="79" cy="43" r="8.3" fill="#c3c6d4"/><path d="M79 36.5v13M72 43h13" stroke="#9a9dab" stroke-width="1.6"/><circle cx="79" cy="43" r="5" fill="#5d5e66"/><circle cx="79" cy="43" r="10.2" fill="none" stroke="#3a3a40" stroke-width="1.2" stroke-dasharray="3 3"/></g></g></svg></div>
+<div class="pback" id="pback" onclick="if(event.target===this)closeP()"><div class="pop" id="pop"></div></div>
+<div class="toast" id="toast" onclick="info()">Copyright 2026 xxxviom<br>Версія 1.0</div>
+<div class="back" id="back" onclick="if(event.target===this)closeS()"><div class="sheet" id="sheet"></div></div>
+
+<script>
+var KEY="holdo_v1";
+var PL={su:"Сушія",il:"ilMolino"};
+var S=load();var view="m";var ym=new Date().toISOString().slice(0,7);
+var ed=null;
+var MON=["січень","лютий","березень","квітень","травень","червень","липень","серпень","вересень","жовтень","листопад","грудень"];
+var MONG=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+var WD=["нд","пн","вт","ср","чт","пт","сб"];
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.entries&&d.rates){var r0=d.rates;if(r0.length===1&&r0[0].from==="2000-01-01"&&r0[0].hour===75&&r0[0].order===40){r0[0].hour=95;r0[0].order=50;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(x){}}return d}}catch(e){}
+return {entries:[],rates:[{from:"2000-01-01",hour:95,order:50}]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+function rateFor(d){var r=S.rates.slice().sort(function(a,b){return a.from<b.from?-1:1}),x=r[0];
+r.forEach(function(q){if(q.from<=d)x=q});return x}
+function mins(e){var a=e.start.split(":"),b=e.end.split(":");var m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<0)m+=1440;return m}
+function sum(a){return a.reduce(function(s,x){return s+x},0)}
+function calc(e){var r=rateFor(e.date),h=mins(e)/60,tips=sum(e.tips||[]);
+var base=h*r.hour+(+e.orders||0)*r.order;return {h:h,tips:tips,base:base,total:base+tips,r:r}}
+function fmtH(h){var m=Math.round(h*60);return Math.floor(m/60)+" год "+(m%60?(m%60)+" хв":"").trim()}
+function money(n){return (Math.round(n*100)/100).toLocaleString("uk-UA",{maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function pl(n,a,b,c){n=Math.abs(Math.floor(n));var m=n%10,k=n%100;return k>10&&k<15?c:m===1?a:m>1&&m<5?b:c}
+function hrs(h){return pl(Math.floor(Math.round(h*60)/60),"година","години","годин")}
+function fmtC(h){var m=Math.round(h*60);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")}
+function advSel(cut){var o="";for(var i=12;i<=18;i++)o+='<option value="'+i+'"'+(i===cut?" selected":"")+'>'+i+'</option>';
+return '<select onchange="setAdv(this.value)" style="font:700 16px system-ui;color:var(--tx);background:#eee6fa;border:2px solid #b79bdc;border-radius:10px;padding:5px 6px;margin:0 3px">'+o+'</select>'}
+function salLbl(cut){return cut>=dim()?"· після авансу":"· з "+(cut+1)+" по "+dim()+" число"}
+function dim(){var p=ym.split("-");return new Date(+p[0],+p[1],0).getDate()}
+function advDay(){var d=(S.adv&&S.adv[ym])||15;return Math.max(12,Math.min(18,d))}
+function setAdv(x){var n=parseInt(x);if(isNaN(n))n=15;n=Math.max(12,Math.min(n,18));S.adv=S.adv||{};S.adv[ym]=n;save();render()}
+function go(v){view=v;render()}
+function shift(n){var p=ym.split("-"),d=new Date(+p[0],+p[1]-1+n,1);ym=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");render()}
+
+function fit(s,a,b){return s.length>b?" xs":s.length>a?" sm":""}
+function monthList(){return S.entries.filter(function(e){return e.date.slice(0,7)===ym}).sort(function(a,b){return a.date<b.date?1:-1})}
+function selCount(){return sel?Object.keys(sel).length:0}
+function render(){
+var oldEl=document.querySelector(".list,.scroll"),st=oldEl?oldEl.scrollTop:0,same=(lastView===view);lastView=view;
+document.getElementById("n1").className=view==="m"?"on":"";
+document.getElementById("n2").className=view==="s"?"on":"";
+var h='<header><div class="brand"><div>HOLDO Кур’єр <small>Облік змін</small></div></div>';
+if(view==="m"){
+var p=ym.split("-");
+h+='<div class="mnav"><button onclick="shift(-1)">‹</button><h1>'+MON[+p[1]-1]+' '+p[0]+'</h1><button onclick="shift(1)">›</button></div></header>';
+var list=monthList();
+var T={h:0,o:0,tips:0,base:0,total:0},P={su:{n:0,t:0},il:{n:0,t:0}},cut=advDay(),A=0,Z=0;
+list.forEach(function(e){var c=calc(e);T.h+=c.h;T.o+=+e.orders||0;T.tips+=c.tips;T.base+=c.base;T.total+=c.total;if(+e.date.slice(8)<=cut)A+=c.base;else Z+=c.base;var q=P[e.place]||P.su;q.n++;q.t+=c.base});
+var nw=new Date(),cur=(ym===nw.getFullYear()+"-"+String(nw.getMonth()+1).padStart(2,"0"))?(nw.getDate()<=cut?"a":"z"):"";
+var sB=money(T.base),sO=String(T.o),sT=money(T.tips),sH=fmtC(T.h);
+h+='<div class="sum"><div class="lbl">Разом за місяць (без чайових)</div><div class="big'+fit(sB,9,12)+'">'+sB+' <span>грн</span></div>'
++'<div class="grid"><div class="stat"><b class="'+fit(sH,6,9)+'">'+sH+'</b><span class="lbl">'+hrs(T.h)+'</span></div><div class="stat"><b class="'+fit(sO,6,9)+'">'+sO+'</b><span class="lbl">'+pl(T.o,"замовлення","замовлення","замовлень")+'</span></div><div class="stat"><b class="'+fit(sT,6,9)+'">'+sT+'</b><span class="lbl">чайові</span></div></div>'
++'<div class="adv"><span><button class="pbtn'+(cur==="a"?" on":"")+'" onclick="openP(\'a\')">Аванс</button> · з 1 по '+advSel(cut)+' число</span><b>'+money(A)+' грн</b></div>'
++'<div class="adv" style="border:0;margin-top:0;padding-top:6px"><span><button class="pbtn'+(cur==="z"?" on":"")+'" onclick="openP(\'z\')">Зарплата</button> '+salLbl(cut)+'</span><b>'+money(Z)+' грн</b></div>'
++'<div class="places"><div class="pl t-su">Сушія<b>'+P.su.n+' '+pl(P.su.n,"зміна","зміни","змін")+' · '+money(P.su.t)+' грн</b></div><div class="pl t-il">ilMolino<b>'+P.il.n+' '+pl(P.il.n,"зміна","зміни","змін")+' · '+money(P.il.t)+' грн</b></div></div></div>';
+h+='<div class="h2r"><h2>'+(sel?'Обрано: '+selCount():'Зміни ('+list.length+')')+'</h2>'+(list.length?'<button class="selbtn" onclick="'+(sel?'cancelSel()':'startSel()')+'">'+(sel?'Скасувати':'Вибрати')+'</button>':'')+'</div>';
+h+='<div class="list">';
+if(!list.length)h+='<div class="empty">Поки немає записів.<br>Натисніть <b>+</b>, щоб додати зміну.</div>';
+list.forEach(function(e){var c=calc(e),d=new Date(e.date+"T00:00"),m=money(c.total);
+h+='<button class="day'+(sel&&sel[e.id]?' sel':'')+'" data-id="'+e.id+'" oncontextmenu="return false" onclick="tapDay(\''+e.id+'\')">'+(sel?'<span class="ck">✓</span>':'')+'<div class="dt"><b>'+d.getDate()+'</b><span>'+WD[d.getDay()]+'</span></div>'
++'<div class="mid"><div class="r1">'+e.start+' – '+e.end+' <span class="badge t-'+e.place+'">'+PL[e.place]+'</span></div>'
++'<div class="r2">'+fmtH(c.h)+' · '+(e.orders||0)+' зам. · чайові '+money(c.tips)+'</div></div>'
++'<div class="amt'+fit(m,8,11)+'">'+m+'<small>грн</small></div></button>'});
+h+='</div>';
+if(sel){var n=selCount();h+='<div class="selbar"><button onclick="selAll()">'+(list.length&&n>=list.length?'Зняти всі':'Усі')+'</button><button class="sd"'+(n?'':' disabled')+' onclick="delSel()">🗑 Видалити ('+n+')</button></div>'}
+else h+='<button class="fab" onclick="openS()">+</button>';
+}else{
+h+='<div class="mnav"><h1>Опції</h1></div></header>';
+var r=rateFor(new Date().toISOString().slice(0,10));
+h+='<div class="sum"><div class="lbl">Діє зараз</div><div class="big">'+r.hour+' <span>грн/год</span></div><div class="lbl" style="margin-top:6px">+ <b>'+r.order+' грн</b> за кожне замовлення</div></div><div class="scroll">';
+h+='<div class="card"><h4>Нова ставка</h4><div class="lbl">Діятиме з обраної дати. Старі зміни рахуватимуться за старою ставкою.</div>'
++'<label>Діє з</label><input type="date" id="rf" value="'+new Date().toISOString().slice(0,10)+'">'
++'<div class="row"><div><label>За годину, грн</label><input type="number" inputmode="decimal" id="rh" value="'+r.hour+'"></div><div><label>За замовлення, грн</label><input type="number" inputmode="decimal" id="ro" value="'+r.order+'"></div></div>'
++'<button class="btn" onclick="addRate()">Зберегти ставку</button></div>';
+h+='<div class="card"><h4>Історія ставок</h4>';
+S.rates.slice().sort(function(a,b){return a.from<b.from?1:-1}).forEach(function(q,i,arr){
+var f=q.from==="2000-01-01"?"Початкова":"з "+q.from.split("-").reverse().join(".");
+h+='<div class="rate"><span><b>'+f+'</b><br><span class="lbl">'+q.hour+' грн/год · '+q.order+' грн/зам.</span></span>'+(arr.length>1?'<button onclick="delRate(\''+q.from+'\')">🗑</button>':'')+'</div>'});
+h+='</div><div class="card"><h4>Дані</h4><div class="lbl">Усе зберігається у цьому браузері на телефоні.</div>'
++'<button class="btn sec" onclick="saveFile()">💾 Зберегти копію у файл</button>'
++'<button class="btn sec" onclick="pickFile()">📂 Відновити з файлу</button>'
++'<button class="btn sec" onclick="backup()">Копіювати резервну копію</button>'
++'<button class="btn sec" onclick="restore()">Відновити з копії</button></div></div>';
+}
+document.getElementById("app").innerHTML=h;
+var nl=document.querySelector(".list,.scroll");if(nl&&same)nl.scrollTop=st}
+
+/* --- навігація (кнопка «назад») --- */
+var layers=[],skip=0,lastView="",sel=null,lpT=null,lpX=0,lpY=0,lpFired=false,tt=null;
+function pushLayer(n){layers.push(n);try{history.pushState({l:n},"")}catch(e){}}
+function dropLayer(n){if(layers.length&&layers[layers.length-1]===n){layers.pop();skip++;try{history.back()}catch(e){skip--}}}
+window.addEventListener("popstate",function(){
+if(skip>0){skip--;return}
+var n=layers.pop();
+if(n==="sheet")hideS();
+else if(n==="pop")hideP();
+else if(n==="s"){view="m";render()}
+else if(n==="sel"){sel=null;render()}});
+function go(v){
+if(v==="s"&&view!=="s"){
+if(sel&&layers[layers.length-1]==="sel"){layers[layers.length-1]="s";try{history.replaceState({l:"s"},"")}catch(e){}sel=null}
+else pushLayer("s");
+view="s";render()}
+else if(v==="m"&&view==="s"){dropLayer("s");view="m";render()}}
+function info(){var t=document.getElementById("toast"),b=document.getElementById("n3"),s=!t.classList.contains("show");
+t.classList.toggle("show",s);b.className=s?"on":"";clearTimeout(tt);
+if(s)tt=setTimeout(function(){t.classList.remove("show");b.className=""},4000)}
+
+(function(){var y0=0,on=false,inL=false;
+document.addEventListener("touchstart",function(e){inL=!!(e.target.closest&&e.target.closest(".list,.scroll"));on=false;if(e.touches.length===1)y0=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchmove",function(e){if(!inL||on)return;if(Math.abs(e.touches[0].clientY-y0)>8){on=true;document.body.classList.add("scrolling")}},{passive:true});
+function end(){inL=false;if(on){on=false;document.body.classList.remove("scrolling")}}
+document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
+})();
+function openP(k){var cut=advDay(),a=k==="a",L=monthList().filter(function(e){var d=+e.date.slice(8);return a?d<=cut:d>cut}).sort(function(x,y){return x.date===y.date?(x.start<y.start?-1:1):(x.date<y.date?-1:1)});
+var th=0,to=0;L.forEach(function(e){th+=calc(e).h;to+=+e.orders||0});
+var t=a?"Аванс · з 1 по "+cut+" число":"Зарплата "+salLbl(cut);
+var h='<h3><span>'+t+'</span><button class="x" onclick="closeP()">✕</button></h3><div class="ptot"><div><b>'+fmtH(th)+'</b><span>'+hrs(th)+'</span></div><div><b>'+to+'</b><span>'+pl(to,"замовлення","замовлення","замовлень")+'</span></div></div><div class="plist">';
+if(!L.length)h+='<div class="pempty">Немає змін за цей період</div>';
+L.forEach(function(e){var q=e.date.split("-");h+='<div class="prow"><span class="pd">'+q[2]+'.'+q[1]+'</span><span>'+fmtH(calc(e).h)+'</span><span class="po">'+(e.orders||0)+' зам.</span><span class="ps">'+money(calc(e).base)+' грн</span></div>'});
+document.getElementById("pop").innerHTML=h+'</div>';
+if(!document.getElementById("pback").classList.contains("open")){document.getElementById("pback").classList.add("open");pushLayer("pop")}}
+function hideP(){document.getElementById("pback").classList.remove("open")}
+function closeP(){hideP();dropLayer("pop")}
+/* --- вибір кількох змін --- */
+function startSel(id){if(sel)return;sel={};if(id)sel[id]=1;pushLayer("sel");render()}
+function cancelSel(){sel=null;dropLayer("sel");render()}
+function toggleSel(id){if(!sel)return;if(sel[id])delete sel[id];else sel[id]=1;render()}
+function selAll(){var l=monthList();if(l.length&&selCount()>=l.length)sel={};else{sel={};l.forEach(function(e){sel[e.id]=1})}render()}
+function delSel(){var n=selCount();if(!n)return;if(!confirm("Видалити вибрані зміни: "+n+"?"))return;
+S.entries=S.entries.filter(function(e){return !sel[e.id]});save();sel=null;dropLayer("sel");render()}
+function tapDay(id){if(lpFired){lpFired=false;return}if(sel)toggleSel(id);else openS(id)}
+(function(){var a=document.getElementById("app");
+a.addEventListener("pointerdown",function(e){var d=e.target.closest?e.target.closest(".day"):null;if(!d||view!=="m")return;
+lpFired=false;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);var id=d.getAttribute("data-id");
+lpT=setTimeout(function(){lpFired=true;try{if(navigator.vibrate)navigator.vibrate(15)}catch(x){}if(!sel)startSel(id);else toggleSel(id)},480)});
+a.addEventListener("pointermove",function(e){if(lpT&&(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)){clearTimeout(lpT);lpT=null}});
+["pointerup","pointercancel","pointerleave"].forEach(function(n){a.addEventListener(n,function(){clearTimeout(lpT);lpT=null})});
+document.addEventListener("gesturestart",function(e){e.preventDefault()});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+})();
+
+function addRate(){var f=v("rf"),hh=parseFloat(v("rh")),o=parseFloat(v("ro"));
+if(!f||isNaN(hh)||isNaN(o)){alert("Заповніть усі поля");return}
+S.rates=S.rates.filter(function(q){return q.from!==f});S.rates.push({from:f,hour:hh,order:o});save();render()}
+function delRate(f){if(!confirm("Видалити цю ставку?"))return;S.rates=S.rates.filter(function(q){return q.from!==f});save();render()}
+function v(id){return document.getElementById(id).value}
+
+function openS(id){
+ed=id?JSON.parse(JSON.stringify(S.entries.filter(function(e){return e.id===id})[0])):
+{id:"",date:new Date().toISOString().slice(0,10),start:"11:00",end:"21:30",place:(S.entries.length?S.entries[S.entries.length-1].place:"su"),orders:0,tips:[]};
+drawS();document.getElementById("back").classList.add("open");pushLayer("sheet")}
+function hideS(){document.getElementById("back").classList.remove("open")}
+function closeS(){hideS();dropLayer("sheet")}
+function drawS(){
+var c=calc(ed);
+var h='<h3>'+(ed.id?"Редагувати зміну":"Нова зміна")+'<button class="x" onclick="closeS()">✕</button></h3>'
++'<label>Дата</label><input type="date" id="fd" value="'+ed.date+'" onchange="upd()">'
++'<div class="row"><div><label>Початок</label><input type="time" id="fs" value="'+ed.start+'" onchange="upd()"></div><div><label>Кінець</label><input type="time" id="fe" value="'+ed.end+'" onchange="upd()"></div></div>'
++'<label>Де працюєте?</label><div class="seg"><button class="su '+(ed.place==="su"?"on":"")+'" onclick="pick(\'su\')">🍣 Сушія</button><button class="il '+(ed.place==="il"?"on":"")+'" onclick="pick(\'il\')">🍝 ilMolino</button></div>'
++'<label>Кількість замовлень</label><div class="step"><button onclick="ord(-1)">−</button><input type="number" inputmode="numeric" id="fo" value="'+(ed.orders||0)+'" oninput="upd(1)"><button onclick="ord(1)">+</button></div>'
++'<label>Чайові (кожні окремо)</label><div class="add"><input type="number" inputmode="decimal" id="ft" placeholder="Сума, грн" onkeydown="if(event.key===\'Enter\')addTip()"><button onclick="addTip()">Додати</button></div>'
++'<div class="chips">'+ed.tips.map(function(t,i){return '<span class="chip">'+t+'<button onclick="rmTip('+i+')">✕</button></span>'}).join("")+'</div>'
++'<div class="prev"><div><span>Години ('+fmtH(c.h)+' × '+c.r.hour+')</span><b>'+money(c.h*c.r.hour)+'</b></div>'
++'<div><span>Замовлення ('+(ed.orders||0)+' × '+c.r.order+')</span><b>'+money((+ed.orders||0)*c.r.order)+'</b></div>'
++'<div><span>Чайові</span><b>'+money(c.tips)+'</b></div><div class="tot"><span>За день</span><span>'+money(c.total)+' грн</span></div></div>'
++'<button class="btn" onclick="saveE()">Зберегти</button>'+(ed.id?'<button class="btn del" onclick="delE()">Видалити зміну</button>':'');
+var sc=document.getElementById("sheet").scrollTop;
+document.getElementById("sheet").innerHTML=h;document.getElementById("sheet").scrollTop=sc}
+function pull(){ed.date=v("fd");ed.start=v("fs")||"00:00";ed.end=v("fe")||"00:00";ed.orders=Math.min(99999,Math.max(0,parseInt(v("fo"))||0))}
+function upd(keep){pull();if(keep){var c=calc(ed),p=document.querySelector(".prev");if(p){p.outerHTML=prevHtml(c)}}else drawS()}
+function prevHtml(c){return '<div class="prev"><div><span>Години ('+fmtH(c.h)+' × '+c.r.hour+')</span><b>'+money(c.h*c.r.hour)+'</b></div><div><span>Замовлення ('+(ed.orders||0)+' × '+c.r.order+')</span><b>'+money((+ed.orders||0)*c.r.order)+'</b></div><div><span>Чайові</span><b>'+money(c.tips)+'</b></div><div class="tot"><span>За день</span><span>'+money(c.total)+' грн</span></div></div>'}
+function pick(p){pull();ed.place=p;drawS()}
+function ord(n){pull();ed.orders=Math.max(0,(ed.orders||0)+n);drawS()}
+function addTip(){pull();var t=parseFloat(v("ft"));if(!isNaN(t)&&t>0&&t<=1000000)ed.tips.push(t);drawS();var i=document.getElementById("ft");if(i)i.focus()}
+function rmTip(i){pull();ed.tips.splice(i,1);drawS()}
+function saveE(){pull();var t=parseFloat(v("ft"));if(!isNaN(t)&&t>0)ed.tips.push(t);
+if(!ed.date){alert("Вкажіть дату");return}
+if(ed.id){S.entries=S.entries.map(function(e){return e.id===ed.id?ed:e})}else{ed.id="e"+Date.now();S.entries.push(ed)}
+ym=ed.date.slice(0,7);save();closeS();render()}
+function delE(){if(!confirm("Видалити цю зміну?"))return;S.entries=S.entries.filter(function(e){return e.id!==ed.id});save();closeS();render()}
+
+function seed(){
+var D=[["01","11:05","21:30",10,[10,20,35,5,38,68]],["03","11:00","21:30",13,[65,50,40,95]],["07","13:07","20:40",9,[8,25,152]],["08","11:13","22:10",13,[20,180,35,50,40,65]],["09","11:15","21:30",19,[20,87,20,60]],["10","11:10","21:10",12,[6,25,13,200,130,107,98,10]],["11","11:10","21:30",23,[50,446]],["13","11:40","21:30",8,[50,50,40]],["14","11:15","21:30",6,[50]],["15","11:00","22:00",15,[40,16,48,160,46,8]],["31","11:45","22:00",11,[20]]];
+var n=0;D.forEach(function(d){var dt="2025-05-"+d[0];if(S.entries.some(function(e){return e.date===dt}))return;
+S.entries.push({id:"s"+d[0],date:dt,start:d[1],end:d[2],place:"su",orders:d[3],tips:d[4]});n++});
+save();ym="2025-05";view="m";render();alert("Додано змін: "+n+" (місце — Сушія)")}
+function saveFile(){var t=JSON.stringify(S,null,1),n="holdo-backup-"+new Date().toISOString().slice(0,10)+".json";
+try{var b=new Blob([t],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500);alert("Файл збережено у «Завантаження»: "+n)}catch(e){backup()}}
+function pickFile(){var i=document.createElement("input");i.type="file";i.accept=".json,application/json,text/plain";i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.entries||!d.rates)throw 0;if(!confirm("Замінити поточні дані копією з файлу (змін: "+d.entries.length+")?"))return;S=d;save();render();alert("Відновлено")}catch(e){alert("Невірний файл")}};r.readAsText(f)};i.click()}
+function backup(){var t=JSON.stringify(S);
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert("Копію скопійовано. Збережіть її в нотатках.")},function(){prompt("Скопіюйте текст:",t)})}else prompt("Скопіюйте текст:",t)}
+function restore(){var t=prompt("Вставте текст резервної копії:");if(!t)return;
+try{var d=JSON.parse(t);if(!d.entries||!d.rates)throw 0;S=d;save();render();alert("Відновлено")}catch(e){alert("Невірний формат")}}
+render();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}
+</script>
+</body>
+</html>
