@@ -119,6 +119,7 @@ input:focus{outline:0;border-color:var(--pri);background:#e6dbf7}
 .seg button{border:2px solid #cdb8ea;background:#eee6fa;color:var(--tx);border-radius:14px;padding:13px;font:700 15px system-ui}
 .seg button.on.su{background:#80d733;border-color:#80d733;color:#1b1d29}
 .seg button.on.il{background:#ffd400;border-color:#ffd400;color:#1b1d29}
+.seg button.on.pm{background:var(--pri);border-color:var(--pri);color:#fff}
 .step{display:flex;gap:8px}.step button{width:52px;border:0;border-radius:14px;background:var(--bg);color:var(--tx);font-size:24px}
 .step input{text-align:center;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -177,6 +178,12 @@ function fmtC(h){var m=Math.round(h*60);return Math.floor(m/60)+":"+String(m%60)
 function advSel(cut){var o="";for(var i=12;i<=18;i++)o+='<option value="'+i+'"'+(i===cut?" selected":"")+'>'+i+'</option>';
 return '<select onchange="setAdv(this.value)" style="font:700 16px system-ui;color:var(--tx);background:#eee6fa;border:2px solid #b79bdc;border-radius:10px;padding:5px 6px;margin:0 3px">'+o+'</select>'}
 function salLbl(cut){return cut>=dim()?"· після авансу":"· з "+(cut+1)+" по "+dim()+" число"}
+function pmode(){return S.mode==="week"?"week":"half"}
+function setMode(m){S.mode=m==="week"?"week":"half";save();render()}
+function periods(){var n=dim(),o=[];
+if(pmode()==="week"){for(var s=1;s<=n;s+=7)o.push({k:"w"+o.length,from:s,to:Math.min(s+6,n),name:"Тиждень "+(o.length+1)});return o}
+var c=advDay();return [{k:"a",from:1,to:c,name:"Аванс"},{k:"z",from:c+1,to:n,name:"Зарплата"}]}
+function rng(p){return p.from===p.to?p.from+" число":"з "+p.from+" по "+p.to+" число"}
 function dim(){var p=ym.split("-");return new Date(+p[0],+p[1],0).getDate()}
 function advDay(){var d=(S.adv&&S.adv[ym])||15;return Math.max(12,Math.min(18,d))}
 function setAdv(x){var n=parseInt(x);if(isNaN(n))n=15;n=Math.max(12,Math.min(n,18));S.adv=S.adv||{};S.adv[ym]=n;save();render()}
@@ -195,14 +202,14 @@ if(view==="m"){
 var p=ym.split("-");
 h+='<div class="mnav"><button onclick="shift(-1)">‹</button><h1>'+MON[+p[1]-1]+' '+p[0]+'</h1><button onclick="shift(1)">›</button></div></header>';
 var list=monthList();
-var T={h:0,o:0,tips:0,base:0,total:0},P={su:{n:0,t:0},il:{n:0,t:0}},cut=advDay(),A=0,Z=0;
-list.forEach(function(e){var c=calc(e);T.h+=c.h;T.o+=+e.orders||0;T.tips+=c.tips;T.base+=c.base;T.total+=c.total;if(+e.date.slice(8)<=cut)A+=c.base;else Z+=c.base;var q=P[e.place]||P.su;q.n++;q.t+=c.base});
-var nw=new Date(),cur=(ym===nw.getFullYear()+"-"+String(nw.getMonth()+1).padStart(2,"0"))?(nw.getDate()<=cut?"a":"z"):"";
+var T={h:0,o:0,tips:0,base:0,total:0},P={su:{n:0,t:0},il:{n:0,t:0}},PR=periods(),PT=PR.map(function(){return 0});
+list.forEach(function(e){var c=calc(e);T.h+=c.h;T.o+=+e.orders||0;T.tips+=c.tips;T.base+=c.base;T.total+=c.total;var dd=+e.date.slice(8);PR.forEach(function(p,i){if(dd>=p.from&&dd<=p.to)PT[i]+=c.base});var q=P[e.place]||P.su;q.n++;q.t+=c.base});
+var nw=new Date(),cur="";if(ym===nw.getFullYear()+"-"+String(nw.getMonth()+1).padStart(2,"0"))PR.forEach(function(p){if(nw.getDate()>=p.from&&nw.getDate()<=p.to)cur=p.k});
 var sB=money(T.base),sO=String(T.o),sT=money(T.tips),sH=fmtC(T.h);
 h+='<div class="sum"><div class="lbl">Разом за місяць (без чайових)</div><div class="big'+fit(sB,9,12)+'">'+sB+' <span>грн</span></div>'
 +'<div class="grid"><div class="stat"><b class="'+fit(sH,6,9)+'">'+sH+'</b><span class="lbl">'+hrs(T.h)+'</span></div><div class="stat"><b class="'+fit(sO,6,9)+'">'+sO+'</b><span class="lbl">'+pl(T.o,"замовлення","замовлення","замовлень")+'</span></div><div class="stat"><b class="'+fit(sT,6,9)+'">'+sT+'</b><span class="lbl">чайові</span></div></div>'
-+'<div class="adv"><span><button class="pbtn'+(cur==="a"?" on":"")+'" onclick="openP(\'a\')">Аванс</button> · з 1 по '+advSel(cut)+' число</span><b>'+money(A)+' грн</b></div>'
-+'<div class="adv" style="border:0;margin-top:0;padding-top:6px"><span><button class="pbtn'+(cur==="z"?" on":"")+'" onclick="openP(\'z\')">Зарплата</button> '+salLbl(cut)+'</span><b>'+money(Z)+' грн</b></div>'
++PR.map(function(p,i){var lbl=pmode()==="half"&&p.k==="a"?"· з 1 по "+advSel(p.to)+" число":pmode()==="half"?salLbl(PR[0].to):"· "+rng(p);
+return '<div class="adv"'+(i?' style="border:0;margin-top:0;padding-top:6px"':'')+'><span><button class="pbtn'+(cur===p.k?" on":"")+'" onclick="openP(\''+p.k+'\')">'+p.name+'</button> '+lbl+'</span><b>'+money(PT[i])+' грн</b></div>'}).join("")
 +'<div class="places"><div class="pl t-su">Сушія<b>'+P.su.n+' '+pl(P.su.n,"зміна","зміни","змін")+' · '+money(P.su.t)+' грн</b></div><div class="pl t-il">ilMolino<b>'+P.il.n+' '+pl(P.il.n,"зміна","зміни","змін")+' · '+money(P.il.t)+' грн</b></div></div></div>';
 h+='<div class="h2r"><h2>'+(sel?'Обрано: '+selCount():'Зміни ('+list.length+')')+'</h2>'+(list.length?'<button class="selbtn" onclick="'+(sel?'cancelSel()':'startSel()')+'">'+(sel?'Скасувати':'Вибрати')+'</button>':'')+'</div>';
 h+='<div class="list">';
@@ -219,6 +226,7 @@ else h+='<button class="fab" onclick="openS()">+</button>';
 h+='<div class="mnav"><h1>Опції</h1></div></header>';
 var r=rateFor(new Date().toISOString().slice(0,10));
 h+='<div class="sum"><div class="lbl">Діє зараз</div><div class="big">'+r.hour+' <span>грн/год</span></div><div class="lbl" style="margin-top:6px">+ <b>'+r.order+' грн</b> за кожне замовлення</div></div><div class="scroll">';
+h+='<div class="card"><h4>Розрахунок виплат</h4><div class="lbl">Як ділити місяць у розділі «Місяць».</div><div class="seg" style="margin-top:10px"><button class="pm '+(pmode()==="half"?"on":"")+'" onclick="setMode(\'half\')">Аванс і зарплата</button><button class="pm '+(pmode()==="week"?"on":"")+'" onclick="setMode(\'week\')">По тижнях</button></div><div class="lbl" style="margin-top:10px">'+(pmode()==="week"?"Тижні по 7 днів від 1-го числа: 1–7, 8–14, 15–21, 22–28, решта.":"Аванс — з 1 числа по обраний день (12–18), решта — зарплата.")+'</div></div>';
 h+='<div class="card"><h4>Нова ставка</h4><div class="lbl">Діятиме з обраної дати. Старі зміни рахуватимуться за старою ставкою.</div>'
 +'<label>Діє з</label><input type="date" id="rf" value="'+new Date().toISOString().slice(0,10)+'">'
 +'<div class="row"><div><label>За годину, грн</label><input type="number" inputmode="decimal" id="rh" value="'+r.hour+'"></div><div><label>За замовлення, грн</label><input type="number" inputmode="decimal" id="ro" value="'+r.order+'"></div></div>'
@@ -263,9 +271,9 @@ document.addEventListener("touchmove",function(e){if(!inL||on)return;if(Math.abs
 function end(){inL=false;if(on){on=false;document.body.classList.remove("scrolling")}}
 document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true});
 })();
-function openP(k){var cut=advDay(),a=k==="a",L=monthList().filter(function(e){var d=+e.date.slice(8);return a?d<=cut:d>cut}).sort(function(x,y){return x.date===y.date?(x.start<y.start?-1:1):(x.date<y.date?-1:1)});
+function openP(k){var P0=periods().filter(function(x){return x.k===k})[0];if(!P0)return;var L=monthList().filter(function(e){var d=+e.date.slice(8);return d>=P0.from&&d<=P0.to}).sort(function(x,y){return x.date===y.date?(x.start<y.start?-1:1):(x.date<y.date?-1:1)});
 var th=0,to=0;L.forEach(function(e){th+=calc(e).h;to+=+e.orders||0});
-var t=a?"Аванс · з 1 по "+cut+" число":"Зарплата "+salLbl(cut);
+var t=pmode()==="week"?P0.name+" · "+rng(P0):k==="a"?"Аванс · з 1 по "+P0.to+" число":"Зарплата "+salLbl(P0.from-1);
 var h='<h3><span>'+t+'</span><button class="x" onclick="closeP()">✕</button></h3><div class="ptot"><div><b>'+fmtH(th)+'</b><span>'+hrs(th)+'</span></div><div><b>'+to+'</b><span>'+pl(to,"замовлення","замовлення","замовлень")+'</span></div></div><div class="plist">';
 if(!L.length)h+='<div class="pempty">Немає змін за цей період</div>';
 L.forEach(function(e){var q=e.date.split("-");h+='<div class="prow"><span class="pd">'+q[2]+'.'+q[1]+'</span><span>'+fmtH(calc(e).h)+'</span><span class="po">'+(e.orders||0)+' зам.</span><span class="ps">'+money(calc(e).base)+' грн</span></div>'});
